@@ -22,7 +22,7 @@ button { font: inherit; border: 0; cursor: pointer; }
 
 :focus-visible { outline: 2px solid var(--dark); outline-offset: 2px; }
 
-/* Header */
+
 .header {
   height: 156px;
   background: var(--primary) url("./images/bg-header-mobile.svg") center / cover no-repeat;
@@ -34,7 +34,6 @@ button { font: inherit; border: 0; cursor: pointer; }
   padding-bottom: 60px;
 }
 
-/* Filter bar */
 .filter-bar {
   display: flex;
   justify-content: space-between;
@@ -79,7 +78,6 @@ button { font: inherit; border: 0; cursor: pointer; }
 }
 .clear:hover { color: var(--primary); text-decoration: underline; }
 
-/* Job cards */
 .jobs { display: flex; flex-direction: column; gap: 40px; margin-top: 52px; }
 .filter-bar:not([hidden]) + .jobs { margin-top: 0; }
 
@@ -157,7 +155,6 @@ button { font: inherit; border: 0; cursor: pointer; }
 
 .empty { text-align: center; padding: 40px 0; color: var(--dark); font-weight: 700; }
 
-/* Desktop */
 @media (min-width: 900px) {
   .header { background-image: url("./images/bg-header-desktop.svg"); }
 
@@ -195,7 +192,6 @@ button { font: inherit; border: 0; cursor: pointer; }
   .filter-bar { animation: none; }
 }
 
-/* Müqavilə növü filtri */
 .contract-filter {
   display: flex;
   flex-wrap: wrap;

@@ -9,7 +9,6 @@ let filters = [];
 let contract = "";
 const contractBtns = document.querySelectorAll(".contract-btn");
 
-// Bir vakansiyanın bütün teqləri: role, level, languages, tools
 const getTags = (job) => [job.role, job.level, ...job.languages, ...job.tools];
 
 
@@ -51,7 +50,7 @@ function renderJob(job) {
 }
 
 function render() {
-  // Filtr paneli
+
   filterBar.hidden = filters.length === 0;
   filterTagsEl.innerHTML = filters
     .map(
@@ -63,14 +62,13 @@ function render() {
     )
     .join("");
 
-  // Vakansiyalar
+  
   const visible = jobs.filter(matches);
   jobsEl.innerHTML = visible.length
     ? visible.map(renderJob).join("")
     : '<li class="empty">No jobs match these filters.</li>';
 }
 
-// Teqə klik → filtr əlavə et
 jobsEl.addEventListener("click", (e) => {
   const btn = e.target.closest("[data-tag]");
   if (!btn) return;
@@ -81,7 +79,6 @@ jobsEl.addEventListener("click", (e) => {
   }
 });
 
-// Filtri sil
 filterTagsEl.addEventListener("click", (e) => {
   const btn = e.target.closest("[data-remove]");
   if (!btn) return;
@@ -89,13 +86,12 @@ filterTagsEl.addEventListener("click", (e) => {
   render();
 });
 
-// Hamısını təmizlə
 clearBtn.addEventListener("click", () => {
   filters = [];
   render();
 });
 
-// Müqavilə növü
+
 contractBtns.forEach((btn) => {
   btn.addEventListener("click", () => {
     contract = btn.dataset.contract;
@@ -106,7 +102,6 @@ contractBtns.forEach((btn) => {
   });
 });
 
-// Data yüklə
 fetch("./data.json")
   .then((res) => res.json())
   .then((data) => {
